@@ -3,8 +3,8 @@ from abc import ABC, abstractmethod
 class PokemonBase(ABC):
     def __init__(self):
 
-        self.nombre = "Sin pókemon"
-        self.descripcion = "No descripción"
+        self.nombre = "Sin pokemon"
+        self.descripcion = "No descripcion"
         self.ataque = 0
         self.defensa = 0
         self.vida = 0
@@ -43,8 +43,8 @@ class Entrenamiento(ABC):
 
 class Pokemon(PokemonBase):
     def detallesPokemon(self):
-        print(f"Nombre del pókemon: {self.nombre}")
-        print(f"Descripción: {self.descripcion}")
+        print(f"Nombre del pokemon: {self.nombre}")
+        print(f"Descripcion: {self.descripcion}")
         print(f"Ataque: {self.ataque}")
         print(f"Defensa: {self.defensa}")
         print(f"Vida: {self.vida}")
@@ -52,12 +52,12 @@ class Pokemon(PokemonBase):
         print(f"Evolucion: {self.evolucion}")
 
         if self.atrapado == False:
-            print("Pókemon no atrapado")
+            print("Pokemon no atrapado")
         else:
-            print("Pókemon atrapado")
+            print("Pokemon atrapado")
 
     def hablar(self):
-        print(f"El pókemon esta hablando!: {self.nombre}!! {self.nombre}!!")
+        print(f"El pokemon esta hablando!: {self.nombre}!! {self.nombre}!!")
 
     def entrenar(self):
         if self.ataque + 10 >= 1000:
@@ -76,12 +76,12 @@ class Pokemon(PokemonBase):
             self.vida += 10
 
         if self.nivel >= 100:
-            print(f"El pókemon ha evolucionado! Ahora es: {self.nombre}")
+            print(f"El pokemon ha evolucionado! Ahora es: {self.nombre}")
             self.nivel = 0
             self.evolucion += 1
 
         elif self.evolucion > 3 and self.nivel >= 100:
-            print("El pókemon no puede evolucionar!")
+            print("El pokemon no puede evolucionar!")
 
     def subirAtaque(self):
         boost_ataque = 20

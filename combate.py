@@ -48,17 +48,32 @@ class Combate:
 
     def intentar_atrapar(self, original):
         print("Lanzaste una Pokebola...")
+
         if random.random() < self.Prob_Atrapar:
-            self.enemigos.remove(original)
             self.entrenador.atrapar(original)
             print(f"Atrapaste a {original.nombre}!")
         else:
             print(f"{original.nombre} escapo de la Pokebola y huyo...")
 
+        if original in self.enemigos:
+            self.enemigos.remove(original)
+
  
     def iniciar(self):
+        if not self.enemigos:
+            print("No hay enemigos disponibles para combatir.")
+            return
+        
         mio = self.entrenador.pokemon
         enemigo = random.choice(self.enemigos)
+
+        vida_mia = mio.vida
+        defensa_mia = mio.defensa
+
+        vida_enemigo = enemigo.vida
+        defensa_enemigo = enemigo.defensa
+
+        
 
         print(f"Un {enemigo.nombre} salvaje aparece!")
         while mio.vida > 0 and enemigo.vida > 0:
@@ -97,4 +112,10 @@ class Combate:
 
             if mio.vida <=0:
                 print(f"\n{mio.nombre} ha sido derrotado!")
+
+                mio.vida = vida_mia
+                mio.defensa = defensa_mia
+
+                enemigo.vida = vida_enemigo
+                enemigo.defensa = defensa_enemigo
                 break

@@ -202,9 +202,9 @@ class PokemonDragon(PokemonConEntrenamiento):
         self.ataque_especial = "Tormenta de dragon"
 
     def actualizar(self):
-        boost_ataque = 20
-        boost_defensa = 10
-        boost_vida = 10
+        boost_ataque = 30
+        boost_defensa = 50
+        boost_vida = 30
 
         if self.ataque + boost_ataque >= 1000 or self.defensa + boost_defensa >= 1000 or self.vida + boost_vida >=1000:
             print("Uno o mas de los atributos esta maximizado!")
@@ -221,7 +221,7 @@ class PokemonFantasma(PokemonConEntrenamiento):
     def actualizar(self):
         boost_ataque = 20
         boost_defensa = 10
-        boost_vida = 10
+        boost_vida = 30
 
         if self.ataque + boost_ataque >= 1000 or self.defensa + boost_defensa >= 1000 or self.vida + boost_vida >=1000:
             print("Uno o mas de los atributos esta maximizado!")

@@ -1,10 +1,13 @@
+
 from pokemones import elegir_pokemon_inicial, crear_enemigos, crear_enemigo_personalizado
 from entrenador import Entrenador
 from combate import Combate
 
+
 def mostrar_stats(pokemon):
-    print(f"\n{pokemon.nombre}    Ataque: {pokemon.ataque}  Defensa: {pokemon.defensa}  \
-          Vida: {pokemon.vida}  Nivel: {pokemon.nivel}  Evolucion: {pokemon.evolucion}")
+    print(f"\n{pokemon.nombre}    Ataque: {pokemon.ataque}  Defensa: {pokemon.defensa}  "
+          f"Vida: {pokemon.vida}  Nivel: {pokemon.nivel}  Evolucion: {pokemon.evolucion}")
+
 
 def menu_individual(pokemon):
     while True:
@@ -26,18 +29,21 @@ def menu_individual(pokemon):
         else:
             print("Opcion invalida.")
             continue
- 
+
         mostrar_stats(pokemon)
+
 
 def entrenamiento_personalizado(pokemon):
     print("\n--- ENTRENAMIENTO PERSONALIZADO ---")
-    pokemon.ataque = int(input("Nuevo ataque (1-1000): "))
-    pokemon.defensa = int(input("Nueva defensa (1-1000): "))
-    pokemon.vida = int(input("Nueva vida (1-1000): "))
-    pokemon.nivel = int(input("Nuevo nivel (1-100): "))
-    pokemon.revisarEvolucion()
- 
- 
+
+    ataque = int(input("Aumento de ataque: "))
+    defensa = int(input("Aumento de defensa: "))
+    vida = int(input("Aumento de vida: "))
+    nivel = int(input("Aumento de nivel: "))
+
+    pokemon.entrenamientoPersonalizado(ataque, defensa, vida, nivel)
+
+
 def menu_entrenamiento(pokemon):
     while True:
         print("\n========== ENTRENAMIENTO ==========")
@@ -47,7 +53,7 @@ def menu_entrenamiento(pokemon):
         print("4. Entrenamiento Personalizado")
         print("0. Regresar al menu principal")
         opcion = input("Elige una opcion: ")
- 
+
         if opcion == "1":
             pokemon.entrenar()
         elif opcion == "2":
@@ -62,21 +68,21 @@ def menu_entrenamiento(pokemon):
         else:
             print("Opcion invalida.")
             continue
- 
+
         mostrar_stats(pokemon)
- 
- 
+
+
 def main():
     print("==================================")
     print("    BIENVENIDO A LA POKEDEX")
     print("==================================")
     nombre = input("Como te llamas? ")
     print(f"\nHola {nombre}!")
- 
+
     mi_pokemon = elegir_pokemon_inicial()
     entrenador = Entrenador(nombre, mi_pokemon)
     enemigos = crear_enemigos()
- 
+
     while True:
         print("\n========== MENU PRINCIPAL ==========")
         print("1. Detalles de mi Pokemon")
@@ -87,7 +93,7 @@ def main():
         print("6. Crear Pokemon Enemigo")
         print("7. Salir")
         opcion = input("Elige una opcion: ")
- 
+
         if opcion == "1":
             mi_pokemon.detallesPokemon()
         elif opcion == "2":
@@ -105,6 +111,6 @@ def main():
             break
         else:
             print("Opcion invalida. Escribe un numero del 1 al 7.")
- 
- 
+
+
 main()

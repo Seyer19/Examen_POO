@@ -10,6 +10,7 @@ class PokemonBase(ABC):
         self.vida = 0
         self.nivel = 0
         self.evolucion = 1
+        self.evoluciones = []
         self.atrapado = False
 
     @abstractmethod
@@ -61,27 +62,66 @@ class Pokemon(PokemonBase):
 
     def entrenar(self):
         if self.ataque + 10 >= 1000:
+            self.ataque = 1000
             print("El ataque ya esta al maximo!")
         else:
             self.ataque += 10
 
         if self.defensa + 10 >= 1000:
+            self.defensa = 1000
             print("La defensa esta al maximo!")
         else:
             self.defensa += 10
 
         if self.vida + 10 >= 1000:
+            self.vida = 1000
             print("La vida esta al maximo!")
         else:
             self.vida += 10
 
-        if self.nivel >= 100:
-            print(f"El pokemon ha evolucionado! Ahora es: {self.nombre}")
+        if self.evolucion < 3:
+            self.nivel += 1
+            self.revisarEvolucion()
+            
+
+    def revisarEvolucion(self):
+        if self.nivel >= 100 and self.evolucion < 3:
             self.nivel = 0
             self.evolucion += 1
 
-        elif self.evolucion > 3 and self.nivel >= 100:
+            if self.evolucion <= len(self.evoluciones):
+                self.nombre = self.evoluciones[self.evolucion - 1]
+
+            print(f"El pokemon ha evolucionado! Ahora es: {self.nombre}")
+        elif self.evolucion >= 3 and self.nivel >= 100:
             print("El pokemon no puede evolucionar!")
+
+    def entrenamientoPersonalizado(self, ataque, defensa, vida, nivel):
+        if self.ataque + ataque >= 1000:
+            self.ataque = 1000
+            print("El ataque ya esta al maximo!")
+        else:
+            self.ataque += ataque
+
+        if self.defensa + defensa >= 1000:
+            self.defensa = 1000
+            print("La defensa ya esta al maximo!")
+        else:
+            self.defensa += defensa
+
+        if self.vida + vida >= 1000:
+            self.vida = 1000
+            print("La vida ya esta al maximo!")
+        else:
+            self.vida += vida
+
+        self.nivel += nivel
+
+        if self.nivel >= 100:
+            self.revisarEvolucion()
+
+
+
 
     def subirAtaque(self):
         boost_ataque = 20
@@ -115,7 +155,7 @@ class Pokemon(PokemonBase):
         boost_defensa = 20
         boost_vida = 20
 
-        if self.ataque + boost_ataque >= 1000 or self.defensa >= 1000 or self.vida + boost_vida >=1000:
+        if self.ataque + boost_ataque > 1000 or self.defensa + boost_defensa > 1000 or self.vida + boost_vida > 1000:
             print("Uno o mas de los atributos esta maximizado!")
         else:
             self.ataque = boost_ataque + self.ataque
@@ -135,7 +175,7 @@ class PokemonAgua(PokemonConEntrenamiento):
         boost_defensa = 20
         boost_vida = 20
 
-        if self.ataque + boost_ataque >= 1000 or self.defensa + boost_defensa >= 1000 or self.vida + boost_vida >=1000:
+        if self.ataque + boost_ataque > 1000 or self.defensa + boost_defensa > 1000 or self.vida + boost_vida > 1000:
             print("Uno o mas de los atributos esta maximizado!")
         else:
             self.ataque = boost_ataque + self.ataque
@@ -153,7 +193,7 @@ class PokemonFuego(PokemonConEntrenamiento):
         boost_defensa = 10
         boost_vida = 10
 
-        if self.ataque + boost_ataque >= 1000 or self.defensa + boost_defensa >= 1000 or self.vida + boost_vida >=1000:
+        if self.ataque + boost_ataque > 1000 or self.defensa + boost_defensa > 1000 or self.vida + boost_vida > 1000:
             print("Uno o mas de los atributos esta maximizado!")
         else:
             self.ataque = boost_ataque + self.ataque
@@ -171,7 +211,7 @@ class PokemonElectrico(PokemonConEntrenamiento):
         boost_defensa = 10
         boost_vida = 10
 
-        if self.ataque + boost_ataque >= 1000 or self.defensa + boost_defensa >= 1000 or self.vida + boost_vida >=1000:
+        if self.ataque + boost_ataque > 1000 or self.defensa + boost_defensa > 1000 or self.vida + boost_vida > 1000:
             print("Uno o mas de los atributos esta maximizado!")
         else:
             self.ataque = boost_ataque + self.ataque
@@ -189,7 +229,41 @@ class PokemonHierba(PokemonConEntrenamiento):
         boost_defensa = 20
         boost_vida = 20
 
-        if self.ataque + boost_ataque >= 1000 or self.defensa + boost_defensa >= 1000 or self.vida + boost_vida >=1000:
+        if self.ataque + boost_ataque > 1000 or self.defensa + boost_defensa > 1000 or self.vida + boost_vida > 1000:
+            print("Uno o mas de los atributos esta maximizado!")
+        else:
+            self.ataque = boost_ataque + self.ataque
+            self.defensa = boost_defensa + self.defensa
+            self.vida = boost_vida + self.vida
+
+class PokemonDragon(PokemonConEntrenamiento):
+    def __init__(self):
+        super().__init__()
+        self.ataque_especial = "Tormenta de dragon"
+
+    def actualizar(self):
+        boost_ataque = 30
+        boost_defensa = 50
+        boost_vida = 30
+
+        if self.ataque + boost_ataque > 1000 or self.defensa + boost_defensa > 1000 or self.vida + boost_vida > 1000:
+            print("Uno o mas de los atributos esta maximizado!")
+        else:
+            self.ataque = boost_ataque + self.ataque
+            self.defensa = boost_defensa + self.defensa
+            self.vida = boost_vida + self.vida
+
+class PokemonFantasma(PokemonConEntrenamiento):
+    def __init__(self):
+        super().__init__()
+        self.ataque_especial = "Plasma de fantasma!"
+
+    def actualizar(self):
+        boost_ataque = 20
+        boost_defensa = 10
+        boost_vida = 30
+
+        if self.ataque + boost_ataque > 1000 or self.defensa + boost_defensa > 1000 or self.vida + boost_vida > 1000:
             print("Uno o mas de los atributos esta maximizado!")
         else:
             self.ataque = boost_ataque + self.ataque

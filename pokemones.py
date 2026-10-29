@@ -1,12 +1,12 @@
 from pokemon import PokemonAgua, PokemonFuego, PokemonElectrico, PokemonHierba, PokemonFantasma, PokemonDragon
 
 TIPOS = {
-    1: ("Agua", PokemonAgua),
-    2: ("Fuego", PokemonFuego),
-    3: ("Electrico", PokemonElectrico),
-    4: ("Hierba", PokemonHierba),
-    5: ("Fantasma", PokemonFantasma),
-    6: ("Dragon", PokemonDragon),
+    "1": ("Agua", PokemonAgua),
+    "2": ("Fuego", PokemonFuego),
+    "3": ("Electrico", PokemonElectrico),
+    "4": ("Hierba", PokemonHierba),
+    "5": ("Fantasma", PokemonFantasma),
+    "6": ("Dragon", PokemonDragon),
 }
 
 def crear_pokemon(clase, nombre, descripcion, ataque, 
@@ -20,6 +20,8 @@ def crear_pokemon(clase, nombre, descripcion, ataque,
     pokemon.vida = vida
     pokemon.nivel = nivel
     pokemon.evolucion = evolucion
+    pokemon.atrapado = False
+
     if evoluciones is not None:
         pokemon.evoluciones = evoluciones
     return pokemon

@@ -182,7 +182,7 @@ class PokemonElectrico(PokemonConEntrenamiento):
 class PokemonHierba(PokemonConEntrenamiento):
     def __init__(self):
         super().__init__()
-        self.ataque_especial = "Látigo cepa"
+        self.ataque_especial = "Latigo cepa"
 
     def actualizar(self):
         boost_ataque = 10

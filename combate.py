@@ -1,5 +1,5 @@
 import random
-import copy
+
 
 class Combate:
     Multiplicador = 1.5
@@ -26,4 +26,32 @@ class Combate:
         else:
             dano = atacante.ataque
             print(f"{atacante.nombre} usa ataque normal y causa {dano} de danio") 
-            self.aplicar_dano(defensor,dano)   
+            self.aplicar_dano(defensor,dano)  
+
+
+        @staticmethod
+        def mostrar_stats(mio, enemigo):
+            print("=" * 50)
+            for etiqueta, pokemon in (("TU POKEMON", mio), ("ENEMIGO", enemigo)):
+                print(f"{etiqueta}: {pokemon.nombre}")
+                print(f"  Ataque : {pokemon.ataque}")
+                print(f"  Defensa: {pokemon.defensa}")
+                print(f"  Vida   : {pokemon.vida}")
+            print("=" * 50)
+ 
+    def turno_enemigo(self, enemigo, mio):
+        accion = random.choice(["normal", "especial", "pasar"])
+        if accion == "pasar":
+            print(f" {enemigo.nombre} pasa su turno.")
+        else:
+            self.atacar(enemigo, mio, accion == "especial")
+
+    def intentar_atrapar(self, original):
+        print("Lanzaste una Pokebola...")
+        if random.random() < self.Prob_Atrapar:
+            self.enemigos.remove(original)
+            self.entrenador.atrapar(original)
+            print(f"Atrapaste a {original.nombre}!")
+        else:
+            print(f"{original.nombre} escapo de la Pokebola y huyo...")
+

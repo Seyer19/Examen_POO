@@ -1,6 +1,5 @@
 from pokemon import PokemonAgua, PokemonFuego, PokemonElectrico, PokemonHierba, PokemonFantasma, PokemonDragon
 
-
 TIPOS = {
     1: ("Agua", PokemonAgua),
     2: ("Fuego", PokemonFuego),
@@ -9,7 +8,6 @@ TIPOS = {
     5: ("Fantasma", PokemonFantasma),
     6: ("Dragon", PokemonDragon),
 }
-
 
 def crear_pokemon(clase, nombre, descripcion, ataque, 
                   defensa, vida, nivel, evolucion=1, evoluciones = None):
@@ -35,13 +33,13 @@ def crear_iniciales():
     return [squirtle, charmander, pichu, bulbasaur]
 
 def elegir_pokemon_inicial():
-    iniciales = crear_iniciales
+    iniciales = crear_iniciales()
 
     while True:
         print("\nAun no tienes Pokemon. Elige uno de los 4 iniciales:")
         numero = 1
         for pokemon in iniciales:
-            print(f"{numero}. {pokemon.nombre} ({type(pokemon).__name__})  ATK {pokemon.ataque}  DEF {pokemon.defensa}  VIDA {pokemon.vida}")
+            print(f"{numero}. {pokemon.nombre} ({type(pokemon).__name__})  Ataque {pokemon.ataque}  Defensa {pokemon.defensa}  Vida {pokemon.vida}")
             numero += 1
  
         opcion = input("Elige tu Pokemon: ")
@@ -53,8 +51,6 @@ def elegir_pokemon_inicial():
             return elegido
  
         print("Opcion invalida. Escribe un numero del 1 al 4.")
-
-
 
 def crear_enemigos():
     aegislash = crear_pokemon(PokemonFantasma, "Aegislash", "Espada embrujada que protege a quien considera digno de ser rey", 280, 320, 400, 70, 3)
@@ -90,3 +86,4 @@ def crear_enemigo_personalizado(enemigos):
     nuevo = crear_pokemon(clase, nombre, descripcion, ataque, defensa, vida, nivel)
     enemigos.append(nuevo)
     print(f"{nombre} se agrego a la lista de enemigos.")
+

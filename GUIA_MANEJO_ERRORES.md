@@ -163,7 +163,8 @@ Menú principal actualizado:
 6. Crear Pokemon Enemigo
 7. Guardar partida
 8. Pruebas de Manejo de Errores   ← NUEVA
-9. Salir
+9. Ver Registro de Batallas       (se agregó después, ver GUIA_ARCHIVOS_BATALLAS.md)
+10. Salir
 ```
 
 Cada prueba **provoca un error a propósito** con una operación predefinida, lo atrapa y lo explica:

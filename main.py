@@ -3,6 +3,7 @@ from pokemones import crear_enemigos, crear_enemigo_personalizado
 from persistencia import iniciar_partida, guardar_partida
 from combate import Combate
 from errores import leer_texto, leer_entero, menu_pruebas_errores
+from registro_batallas import menu_registro_batallas
 
 
 def mostrar_stats(pokemon):
@@ -101,7 +102,8 @@ def main():
         print("6. Crear Pokemon Enemigo")
         print("7. Guardar partida")
         print("8. Pruebas de Manejo de Errores")
-        print("9. Salir")
+        print("9. Ver Registro de Batallas")
+        print("10. Salir")
         opcion = leer_texto("Elige una opcion: ")
 
         # Red de seguridad: si algo inesperado falla dentro de una opcion,
@@ -124,10 +126,12 @@ def main():
             elif opcion == "8":
                 menu_pruebas_errores()
             elif opcion == "9":
+                menu_registro_batallas()
+            elif opcion == "10":
                 print(f"Hasta luego, {nombre}!")
                 break
             else:
-                print("Opcion invalida. Escribe un numero del 1 al 9.")
+                print("Opcion invalida. Escribe un numero del 1 al 10.")
 
         except Exception as error:
             print(f"\n[Error inesperado] {type(error).__name__}: {error}")

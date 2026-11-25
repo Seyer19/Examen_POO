@@ -1,5 +1,6 @@
 
 from pokemones import elegir_pokemon_inicial, crear_enemigos, crear_enemigo_personalizado
+from persistencia import iniciar_partida, guardar_partida
 from entrenador import Entrenador
 from combate import Combate
 
@@ -76,12 +77,17 @@ def main():
     print("==================================")
     print("    BIENVENIDO A LA POKEDEX")
     print("==================================")
-    nombre = input("Como te llamas? ")
-    print(f"\nHola {nombre}!")
 
-    mi_pokemon = elegir_pokemon_inicial()
-    entrenador = Entrenador(nombre, mi_pokemon)
+    entrenador = iniciar_partida()
+
+    if entrenador is None:
+        return
+
+    nombre = entrenador.nombre
+    mi_pokemon = entrenador.pokemon
     enemigos = crear_enemigos()
+
+    print(f"\nHola {nombre}!")
 
     while True:
         print("\n========== MENU PRINCIPAL ==========")
@@ -91,7 +97,8 @@ def main():
         print("4. Combatir")
         print("5. Ver Pokemon Atrapados")
         print("6. Crear Pokemon Enemigo")
-        print("7. Salir")
+        print("7. Guardar partida")
+        print("8. Salir")
         opcion = input("Elige una opcion: ")
 
         if opcion == "1":
@@ -107,10 +114,12 @@ def main():
         elif opcion == "6":
             crear_enemigo_personalizado(enemigos)
         elif opcion == "7":
+            guardar_partida(entrenador)
+        elif opcion == "8":
             print(f"Hasta luego, {nombre}!")
             break
         else:
-            print("Opcion invalida. Escribe un numero del 1 al 7.")
+            print("Opcion invalida. Escribe un numero del 1 al 8.")
 
 
 main()

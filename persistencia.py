@@ -3,16 +3,14 @@ from datetime import datetime
 
 from entrenador import Entrenador
 from pokemones import TIPOS, crear_pokemon, elegir_pokemon_inicial
-from errores import leer_texto, leer_entero
 
 RUTA_BDD = "pokedex.db"
 
 
 def verificar_archivo_bdd():
-    """Revisa si el archivo de la base de datos existe y se puede leer."""
     try:
         with open(RUTA_BDD, "rb") as archivo:
-            archivo.read(16)  # Lee los primeros bytes para comprobar el acceso
+            archivo.read(16)
         return True
 
     except FileNotFoundError:
@@ -20,7 +18,6 @@ def verificar_archivo_bdd():
         return False
 
     except IOError as error:
-        # Por ejemplo: sin permisos de lectura (PermissionError es un tipo de IOError)
         print(f"\n[Error] No se pudo leer '{RUTA_BDD}': {error}")
         return False
 
@@ -71,7 +68,6 @@ def crear_bdd():
         return False
 
     finally:
-        # finally se ejecuta siempre: asi la conexion se cierra aunque haya error
         if conexion:
             conexion.close()
 
@@ -165,7 +161,6 @@ def guardar_partida(entrenador):
         return True
 
     except sqlite3.Error as error:
-        # Si algo falla a la mitad, rollback() deshace los cambios a medias
         if conexion:
             conexion.rollback()
         print(f"\n[Error] No se pudo guardar la partida: {error}")
@@ -275,7 +270,6 @@ def cargar_partida(id_partida):
             vida = pokemon[5]
             nivel = pokemon[6]
             evolucion = pokemon[7]
-            # "".split(",") da [""], por eso si esta vacio usamos una lista vacia
             evoluciones = pokemon[8].split(",") if pokemon[8] else []
             atrapado = pokemon[9]
             es_actual = pokemon[10]
@@ -285,7 +279,6 @@ def cargar_partida(id_partida):
                 raise ValueError(f"tipo desconocido '{tipo}'")
 
         except (IndexError, ValueError, AttributeError) as error:
-            # Fila incompleta o con datos invalidos: se salta ese Pokemon
             print(f"[Aviso] Se omitio un Pokemon con datos danados ({error}).")
             continue
 
@@ -318,22 +311,31 @@ def iniciar_partida():
     partidas = mostrar_partidas()
 
     if partidas:
-        opcion = leer_texto("\nDesea cargar una partida? (s/n): ").lower()
+        opcion = input("\nDesea cargar una partida? (s/n): ").lower()
 
         if opcion == "s":
-            # leer_entero() maneja el ValueError si se escriben letras
-            id_partida = leer_entero("Ingresa el ID de la partida: ", 1)
+            try:
+                id_partida = int(input("Ingresa el ID de la partida: "))
+                entrenador = cargar_partida(id_partida)
 
-            entrenador = cargar_partida(id_partida)
+                if entrenador:
+                    print(f"\nBienvenido de nuevo {entrenador.nombre}!")
+                    entrenador.pokemon.detallesPokemon()
+                    return entrenador
 
-            if entrenador:
-                print(f"\nBienvenido de nuevo {entrenador.nombre}!")
-                entrenador.pokemon.detallesPokemon()
-                return entrenador
+            except ValueError:
+                print("Error: el ID debe ser un numero entero.")
 
             print("Se creara una partida nueva.")
 
-    nombre = leer_texto("\nComo te llamas?: ", permitir_vacio=False)
+    while True:
+        try:
+            nombre = input("\nComo te llamas?: ")
+            if nombre.strip() == "" or nombre.isdigit():
+                raise ValueError
+            break
+        except ValueError:
+            print("Error: tu nombre no puede estar vacio ni ser un numero.")
     pokemon = elegir_pokemon_inicial()
 
     entrenador = Entrenador(nombre, pokemon)

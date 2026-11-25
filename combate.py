@@ -1,6 +1,5 @@
 import random
 
-from errores import leer_texto
 from registro_batallas import RegistroBatalla
 
 
@@ -32,7 +31,7 @@ class Combate:
             print(f"{atacante.nombre} usa ataque normal y causa {dano} de danio")
         self.aplicar_dano(defensor,dano)
 
-        # Se registra en el archivo quien ataco, cuanto dano hizo y como quedo el defensor
+
         es_mio = atacante is self.entrenador.pokemon
         self.registro.registrar_ataque(atacante, defensor, dano, especial, es_mio)
 
@@ -74,24 +73,24 @@ class Combate:
     def iniciar(self):
         mio = self.entrenador.pokemon
 
+        if mio.vida <= 0:
+            print(f"\n¡{mio.nombre} esta derrotado!")
+            print("No puedes iniciar un combate con un Pokemon fuera de combate.")
+            return
+        
         try:
-            # random.choice() lanza IndexError si la lista esta vacia
             enemigo = random.choice(self.enemigos)
         except IndexError:
             print("No hay enemigos disponibles para combatir.")
             print("Crea uno nuevo con la opcion 'Crear Pokemon Enemigo'.")
             return
 
-        vida_mia = mio.vida
-        defensa_mia = mio.defensa
-
         vida_enemigo = enemigo.vida
         defensa_enemigo = enemigo.defensa
 
-        # Se crea el registro al inicio para guardar los stats ANTES de pelear
         self.registro = RegistroBatalla(self.entrenador, mio, enemigo)
-
-        print(f"Un {enemigo.nombre} salvaje aparece!")
+        if mio.vida > 0 and enemigo.vida > 0:
+            print(f"Un {enemigo.nombre} salvaje aparece!")
         while mio.vida > 0 and enemigo.vida > 0:
             self.mostrar_stats(mio,enemigo)
 
@@ -100,10 +99,9 @@ class Combate:
             print("3. Ataque especial")
             print("4. Huir")
 
-            opcion = leer_texto("Elige una opcion: ")
+            opcion = input("Elige una opcion: ")
 
             if opcion not in ("1", "2", "3", "4"):
-                # Una opcion invalida no cuenta como turno ni se registra
                 print("Opcion invalida. Escribe un numero del 1 al 4.")
                 continue
 
@@ -139,9 +137,6 @@ class Combate:
             if mio.vida <=0:
                 print(f"\n{mio.nombre} ha sido derrotado!")
                 self.registro.guardar(f"¡Derrota!, {mio.nombre} ha sido derrotado por {enemigo.nombre}.")
-
-                mio.vida = vida_mia
-                mio.defensa = defensa_mia
 
                 enemigo.vida = vida_enemigo
                 enemigo.defensa = defensa_enemigo

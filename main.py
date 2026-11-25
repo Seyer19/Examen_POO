@@ -2,7 +2,7 @@
 from pokemones import crear_enemigos, crear_enemigo_personalizado
 from persistencia import iniciar_partida, guardar_partida
 from combate import Combate
-from errores import leer_texto, leer_entero, menu_pruebas_errores
+from errores import menu_pruebas_errores
 from registro_batallas import menu_registro_batallas
 
 
@@ -18,7 +18,7 @@ def menu_individual(pokemon):
         print("2. Subir defensa")
         print("3. Subir vida")
         print("0. Regresar")
-        opcion = leer_texto("Elige una opcion: ")
+        opcion = input("Elige una opcion: ")
 
         if opcion == "1":
             pokemon.subirAtaque()
@@ -38,11 +38,14 @@ def menu_individual(pokemon):
 def entrenamiento_personalizado(pokemon):
     print("\n--- ENTRENAMIENTO PERSONALIZADO ---")
 
-    # leer_entero() ya maneja el ValueError si el usuario escribe letras
-    ataque = leer_entero("Aumento de ataque (0-1000): ", 0, 1000)
-    defensa = leer_entero("Aumento de defensa (0-1000): ", 0, 1000)
-    vida = leer_entero("Aumento de vida (0-1000): ", 0, 1000)
-    nivel = leer_entero("Aumento de nivel (0-100): ", 0, 100)
+    try:
+        ataque = int(input("Aumento de ataque: "))
+        defensa = int(input("Aumento de defensa: "))
+        vida = int(input("Aumento de vida: "))
+        nivel = int(input("Aumento de nivel: "))
+    except ValueError:
+        print("Error: debes escribir numeros enteros. Entrenamiento cancelado.")
+        return
 
     pokemon.entrenamientoPersonalizado(ataque, defensa, vida, nivel)
 
@@ -55,7 +58,7 @@ def menu_entrenamiento(pokemon):
         print("3. Entrenamiento Intensivo")
         print("4. Entrenamiento Personalizado")
         print("0. Regresar al menu principal")
-        opcion = leer_texto("Elige una opcion: ")
+        opcion = input("Elige una opcion: ")
 
         if opcion == "1":
             pokemon.entrenar()
@@ -104,10 +107,8 @@ def main():
         print("8. Pruebas de Manejo de Errores")
         print("9. Ver Registro de Batallas")
         print("10. Salir")
-        opcion = leer_texto("Elige una opcion: ")
+        opcion = input("Elige una opcion: ")
 
-        # Red de seguridad: si algo inesperado falla dentro de una opcion,
-        # se muestra un mensaje y se regresa al menu en lugar de cerrar el programa.
         try:
             if opcion == "1":
                 mi_pokemon.detallesPokemon()
@@ -139,4 +140,7 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except (KeyboardInterrupt, EOFError):
+        print("\nPrograma terminado.")

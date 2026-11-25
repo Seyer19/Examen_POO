@@ -1,5 +1,4 @@
 from pokemon import PokemonAgua, PokemonFuego, PokemonElectrico, PokemonHierba, PokemonFantasma, PokemonDragon
-from errores import leer_texto, leer_entero
 
 TIPOS = {
     "1": ("Agua", PokemonAgua),
@@ -45,13 +44,11 @@ def elegir_pokemon_inicial():
             print(f"{numero}. {pokemon.nombre} ({type(pokemon).__name__})  Ataque {pokemon.ataque}  Defensa {pokemon.defensa}  Vida {pokemon.vida}")
             numero += 1
  
-        opcion = leer_texto("Elige tu Pokemon: ")
+        opcion = input("Elige tu Pokemon: ")
 
         try:
             indice = int(opcion) - 1
 
-            # Python acepta indices negativos (iniciales[-1] es el ultimo),
-            # por eso los tratamos tambien como fuera de rango.
             if indice < 0:
                 raise IndexError("indice negativo")
 
@@ -84,7 +81,7 @@ def crear_enemigo_personalizado(enemigos):
         print(f"{numero}. {TIPOS[numero][0]}")
     print("0. Cancelar")
 
-    opcion = leer_texto("Elige el tipo: ")
+    opcion = input("Elige el tipo: ")
     if opcion == "0":
         print("Creacion cancelada")
         return
@@ -95,12 +92,22 @@ def crear_enemigo_personalizado(enemigos):
         print("Opcion invalida. Escribe un numero del 0 al 6.")
         return
 
-    nombre = leer_texto("Nombre: ", permitir_vacio=False)
-    descripcion = leer_texto("Descripcion: ")
-    ataque = leer_entero("Ataque (1-1000): ", 1, 1000)
-    defensa = leer_entero("Defensa (1-1000): ", 1, 1000)
-    vida = leer_entero("Vida (1-1000): ", 1, 1000)
-    nivel = leer_entero("Nivel (1-100): ", 1, 100)
+    try:
+        nombre = input("Nombre: ")
+        if nombre.strip() == "" or nombre.isdigit():
+            raise ValueError
+
+        descripcion = input("Descripcion: ")
+        if descripcion.strip() == "" or descripcion.isdigit():
+            raise ValueError
+
+        ataque = int(input("Ataque (1-1000): "))
+        defensa = int(input("Defensa (1-1000): "))
+        vida = int(input("Vida (1-1000): "))
+        nivel = int(input("Nivel (1-100): "))
+    except ValueError:
+        print("Error: el nombre y la descripcion deben ser texto (no vacios), y los stats numeros enteros. Creacion cancelada.")
+        return
 
     nuevo = crear_pokemon(clase, nombre, descripcion, ataque, defensa, vida, nivel)
     enemigos.append(nuevo)

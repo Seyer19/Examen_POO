@@ -89,8 +89,11 @@ class Pokemon(PokemonBase):
             self.nivel = 0
             self.evolucion += 1
 
-            if self.evolucion <= len(self.evoluciones):
+            try:
                 self.nombre = self.evoluciones[self.evolucion - 1]
+            except IndexError:
+                # Pokemon sin lista de evoluciones (por ejemplo, enemigos creados por el usuario)
+                print("No hay nombre registrado para esta evolucion, conserva su nombre actual.")
             print(f"El pokemon ha evolucionado! Ahora es: {self.nombre}")
             
         elif self.evolucion >= 3 and self.nivel >= 100:

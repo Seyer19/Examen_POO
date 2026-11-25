@@ -1,4 +1,5 @@
 from pokemon import PokemonAgua, PokemonFuego, PokemonElectrico, PokemonHierba, PokemonFantasma, PokemonDragon
+from errores import leer_texto, leer_entero
 
 TIPOS = {
     "1": ("Agua", PokemonAgua),
@@ -44,15 +45,29 @@ def elegir_pokemon_inicial():
             print(f"{numero}. {pokemon.nombre} ({type(pokemon).__name__})  Ataque {pokemon.ataque}  Defensa {pokemon.defensa}  Vida {pokemon.vida}")
             numero += 1
  
-        opcion = input("Elige tu Pokemon: ")
- 
-        if opcion in ["1", "2", "3", "4"]:
-            elegido = iniciales[int(opcion) - 1]
-            print(f"\nElegiste a {elegido.nombre}!")
-            elegido.detallesPokemon()
-            return elegido
- 
-        print("Opcion invalida. Escribe un numero del 1 al 4.")
+        opcion = leer_texto("Elige tu Pokemon: ")
+
+        try:
+            indice = int(opcion) - 1
+
+            # Python acepta indices negativos (iniciales[-1] es el ultimo),
+            # por eso los tratamos tambien como fuera de rango.
+            if indice < 0:
+                raise IndexError("indice negativo")
+
+            elegido = iniciales[indice]
+
+        except ValueError:
+            print(f"'{opcion}' no es un numero. Escribe un numero del 1 al 4.")
+            continue
+
+        except IndexError:
+            print("Ese Pokemon no existe. Escribe un numero del 1 al 4.")
+            continue
+
+        print(f"\nElegiste a {elegido.nombre}!")
+        elegido.detallesPokemon()
+        return elegido
 
 def crear_enemigos():
     aegislash = crear_pokemon(PokemonFantasma, "Aegislash", "Espada embrujada que protege a quien considera digno de ser rey", 280, 320, 400, 70, 3)
@@ -69,23 +84,24 @@ def crear_enemigo_personalizado(enemigos):
         print(f"{numero}. {TIPOS[numero][0]}")
     print("0. Cancelar")
 
-    opcion = input("Elige el tipo: ")
+    opcion = leer_texto("Elige el tipo: ")
     if opcion == "0":
         print("Creacion cancelada")
         return
-    if opcion not in TIPOS:
-        print("Opcion invalida")
+
+    try:
+        clase = TIPOS[opcion][1]
+    except KeyError:
+        print("Opcion invalida. Escribe un numero del 0 al 6.")
         return
 
-    clase = TIPOS[opcion][1]
-    nombre = input("Nombre: ")
-    descripcion = input("Descripcion: ")
-    ataque = int(input("Ataque (1-1000): "))
-    defensa = int(input("Defensa (1-1000): "))
-    vida = int(input("Vida (1-1000): "))
-    nivel = int(input("Nivel (1-100): "))
+    nombre = leer_texto("Nombre: ", permitir_vacio=False)
+    descripcion = leer_texto("Descripcion: ")
+    ataque = leer_entero("Ataque (1-1000): ", 1, 1000)
+    defensa = leer_entero("Defensa (1-1000): ", 1, 1000)
+    vida = leer_entero("Vida (1-1000): ", 1, 1000)
+    nivel = leer_entero("Nivel (1-100): ", 1, 100)
 
     nuevo = crear_pokemon(clase, nombre, descripcion, ataque, defensa, vida, nivel)
     enemigos.append(nuevo)
     print(f"{nombre} se agrego a la lista de enemigos.")
-

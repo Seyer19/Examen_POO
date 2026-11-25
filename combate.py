@@ -1,5 +1,7 @@
 import random
 
+from errores import leer_texto
+
 
 class Combate:
     Multiplicador = 1.5
@@ -60,12 +62,15 @@ class Combate:
 
  
     def iniciar(self):
-        if not self.enemigos:
-            print("No hay enemigos disponibles para combatir.")
-            return
-        
         mio = self.entrenador.pokemon
-        enemigo = random.choice(self.enemigos)
+
+        try:
+            # random.choice() lanza IndexError si la lista esta vacia
+            enemigo = random.choice(self.enemigos)
+        except IndexError:
+            print("No hay enemigos disponibles para combatir.")
+            print("Crea uno nuevo con la opcion 'Crear Pokemon Enemigo'.")
+            return
 
         vida_mia = mio.vida
         defensa_mia = mio.defensa
@@ -84,7 +89,7 @@ class Combate:
             print("3. Ataque especial")
             print("4. Huir")
 
-            opcion = input("Elige una opcion")
+            opcion = leer_texto("Elige una opcion: ")
 
             if opcion == "1":
                 print(f"{mio.nombre} pasa su turno")
@@ -100,7 +105,7 @@ class Combate:
                 return
 
             else:
-                print("Opcion invalida")
+                print("Opcion invalida. Escribe un numero del 1 al 4.")
                 continue
 
             if enemigo.vida <= 0:

@@ -59,8 +59,9 @@ Cada sección del tutorial sigue el mismo formato:
 16. [Notas al pie](#notas-pie)
 17. [Escapar caracteres especiales](#escapar)
 18. [Cómo ejecutar la Pokédex](#ejecutar)
-19. [Estructura del repositorio](#estructura)
-20. [Referencias](#referencias)
+19. [Capturas del programa](#capturas)
+20. [Estructura del repositorio](#estructura)
+21. [Referencias](#referencias)
 
 ---
 
@@ -611,6 +612,38 @@ Si envuelves una imagen en un enlace, al hacer clic se abre la URL. Para cambiar
 
 <img src="docs/img/banner.svg" alt="Banner reducido" width="420">
 
+### 10.4 Captura de pantalla del programa
+
+Las capturas se guardan como `.png` dentro del repositorio y se enlazan con una ruta relativa. Todas las capturas de este README son de una ejecución real del programa y están en la sección [Capturas del programa](#capturas).
+
+**Sintaxis:**
+
+```markdown
+![Menu principal de la Pokedex en la terminal](docs/img/02_menu_principal.png)
+```
+
+**Resultado:**
+
+![Menu principal de la Pokedex en la terminal](docs/img/02_menu_principal.png)
+
+### 10.5 Varias imágenes lado a lado
+
+Para acomodar imágenes en columnas se puede usar una tabla de Markdown con una imagen en cada celda.
+
+**Sintaxis:**
+
+```markdown
+| Evolucion | Pokemon atrapados |
+|:---:|:---:|
+| ![Evolucion](docs/img/04_evolucion.png) | ![Atrapados](docs/img/06_atrapados.png) |
+```
+
+**Resultado:**
+
+| Evolucion | Pokemon atrapados |
+|:---:|:---:|
+| ![Evolucion](docs/img/04_evolucion.png) | ![Atrapados](docs/img/06_atrapados.png) |
+
 [Volver al índice](#indice)
 
 ---
@@ -1070,9 +1103,73 @@ Partida guardada correctamente en la BDD.
 
 ---
 
+<a id="capturas"></a>
+
+## 19. Capturas del programa
+
+Estas capturas salen de una ejecución real de `python main.py`. Los números en **azul** son lo que escribió el usuario, en **amarillo** están los títulos de cada menú y en **verde** los mensajes de éxito.
+
+### 19.1 Inicio y elección del Pokémon inicial
+
+Al no existir `pokedex.db`, el programa avisa que lo va a crear, pide el nombre del entrenador y muestra los cuatro iniciales. Al elegir, imprime los detalles con `detallesPokemon()` y guarda la partida.
+
+![Inicio de la Pokedex y eleccion de Pichu](docs/img/01_inicio.png)
+
+### 19.2 Menú principal y Hablar Pokémon
+
+La opción 2 llama a `hablar()`, que imprime el nombre del Pokémon como su sonido.
+
+![Menu principal y opcion Hablar Pokemon](docs/img/02_menu_principal.png)
+
+### 19.3 Entrenamientos
+
+Después de cada entrenamiento se muestran los stats y el programa regresa al menú de entrenamiento, no al principal. En la captura: Normal (+10 a ataque, defensa y vida, +1 a nivel), Individual (+20 al ataque) e Intensivo (`actualizar()` de `PokemonElectrico`: +20 ataque, +10 defensa, +10 vida).
+
+![Entrenamiento normal, individual e intensivo](docs/img/03_entrenamiento.png)
+
+### 19.4 Evolución
+
+Con el Entrenamiento Personalizado se suman 99 niveles. Al llegar a 100, `revisarEvolucion()` reinicia el nivel en 0, sube la evolución a 2 y cambia el nombre de Pichu a Pikachu.
+
+![Pichu evoluciona a Pikachu](docs/img/04_evolucion.png)
+
+### 19.5 Combate
+
+El enemigo se elige al azar. El ataque especial de Pikachu (Impactrueno) causa 55 x 1.5 = 82 de daño: los primeros 25 se restan a la defensa de Treecko y los 57 restantes a su vida. Al llegar a vida 0, se lanza la Pokébola y la batalla se guarda en un archivo.
+
+![Combate contra Treecko](docs/img/05_combate.png)
+
+### 19.6 Ver Pokémon atrapados
+
+`verPokemonsAtrapados()` de la clase `Entrenador` recorre la lista `atrapados` y muestra los detalles de cada uno.
+
+![Lista de Pokemon atrapados](docs/img/06_atrapados.png)
+
+### 19.7 Registro de batallas
+
+La opción 9 lista los archivos de la carpeta `batallas/` y muestra el que elijas, turno por turno.
+
+![Registro de batallas leido desde archivo](docs/img/07_registro_batallas.png)
+
+### 19.8 Pruebas de manejo de errores
+
+Cada prueba provoca una excepción a propósito y la atrapa con su `except` correspondiente, sin que el programa se cierre.
+
+![Pruebas de ValueError y ZeroDivisionError](docs/img/08_errores.png)
+
+### 19.9 Cargar una partida guardada
+
+Al volver a ejecutar el programa, lee las partidas de `pokedex.db` y permite cargar una por su ID.
+
+![Carga de una partida desde SQLite](docs/img/09_cargar_partida.png)
+
+[Volver al índice](#indice)
+
+---
+
 <a id="estructura"></a>
 
-## 19. Estructura del repositorio
+## 20. Estructura del repositorio
 
 Un bloque de código sin lenguaje es útil para dibujar árboles de carpetas con caracteres:
 
@@ -1091,7 +1188,8 @@ Examen_POO/
 ├── GUIA_MANEJO_ERRORES.md      Guia de estudio de try/except
 ├── docs/
 │   └── img/
-│       └── banner.svg          Banner de este README
+│       ├── banner.svg          Banner de este README
+│       └── 01_inicio.png ...   Capturas de la terminal (9 imagenes)
 └── README.md                   Este tutorial
 ```
 
@@ -1107,7 +1205,7 @@ Para profundizar en la segunda parte del proyecto, revisa las guías:
 
 <a id="referencias"></a>
 
-## 20. Referencias
+## 21. Referencias
 
 - GitHub. (s. f.). *Basic writing and formatting syntax*. GitHub Docs. https://docs.github.com/es/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax
 - GitHub. (s. f.). *Creating diagrams*. GitHub Docs. https://docs.github.com/es/get-started/writing-on-github/working-with-advanced-formatting/creating-diagrams

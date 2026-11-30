@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 220" width="900" height="220" role="img" aria-label="POOkedex - Pokedex orientada a objetos en Python">
+  <defs>
+    <linearGradient id="fondo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1e2a44"/>
+      <stop offset="1" stop-color="#3b1f4a"/>
+    </linearGradient>
+    <linearGradient id="barra" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f7c948"/>
+      <stop offset="1" stop-color="#ef6c4d"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="220" rx="18" fill="url(#fondo)"/>
+  <g fill="none" stroke="#ffffff" stroke-opacity="0.08" stroke-width="2">
+    <polygon points="760,20 800,43 800,89 760,112 720,89 720,43"/>
+    <polygon points="840,66 880,89 880,135 840,158 800,135 800,89"/>
+    <polygon points="760,112 800,135 800,181 760,204 720,181 720,135"/>
+    <polygon points="680,66 720,89 720,135 680,158 640,135 640,89"/>
+  </g>
+  <g font-family="Segoe UI, Helvetica, Arial, sans-serif">
+    <text x="48" y="92" font-size="62" font-weight="700" fill="#ffffff">POO<tspan fill="#f7c948">kedex</tspan></text>
+    <text x="50" y="128" font-size="20" fill="#cfd6e6">Pokedex orientada a objetos en Python</text>
+    <text x="50" y="186" font-size="13" fill="#9aa6c2" font-family="Consolas, Menlo, monospace">class PokemonConEntrenamiento(Pokemon, Entrenamiento)</text>
+  </g>
+  <g font-family="Consolas, Menlo, monospace" font-size="12" fill="#cfd6e6">
+    <text x="470" y="62">ATK</text>
+    <rect x="510" y="52" width="150" height="12" rx="6" fill="#ffffff" fill-opacity="0.12"/>
+    <rect x="510" y="52" width="112" height="12" rx="6" fill="url(#barra)"/>
+    <text x="470" y="92">DEF</text>
+    <rect x="510" y="82" width="150" height="12" rx="6" fill="#ffffff" fill-opacity="0.12"/>
+    <rect x="510" y="82" width="78" height="12" rx="6" fill="url(#barra)"/>
+    <text x="470" y="122">HP</text>
+    <rect x="510" y="112" width="150" height="12" rx="6" fill="#ffffff" fill-opacity="0.12"/>
+    <rect x="510" y="112" width="135" height="12" rx="6" fill="url(#barra)"/>
+  </g>
+</svg>

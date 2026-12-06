@@ -1,6 +1,6 @@
 # Guía de estudio: Persistencia con SQLite en la Pokédex
 
-Esta guía explica **qué se agregó**, **cómo funciona** y **por qué** está escrito así el módulo [persistencia.py](persistencia.py), además de los cambios en [main.py](main.py).
+Esta guía explica **qué se agregó**, **cómo funciona** y **por qué** está escrito así el módulo [persistencia.py](../../persistencia.py), además de los cambios en [main.py](../../main.py).
 
 ---
 
@@ -138,7 +138,7 @@ isinstance(p, PokemonFuego)  # False
 
 Esto es **polimorfismo/herencia** en acción (tema central de POO). Funciona correctamente aquí porque todas las clases de tipo (`PokemonAgua`, `PokemonFuego`, ...) son "hermanas": ninguna hereda de otra.
 
-Reutiliza el diccionario `TIPOS` de [pokemones.py](pokemones.py), así no se duplica la lista de tipos.
+Reutiliza el diccionario `TIPOS` de [pokemones.py](../../pokemones.py), así no se duplica la lista de tipos.
 
 ---
 
